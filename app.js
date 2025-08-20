@@ -4,14 +4,13 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-var indexRouter = require('/app folder./routes/index');
-var usersRouter = require('/app folder./routes/users');
+var indexRouter = require('./routes/index');   // ✅ fixed
+var usersRouter = require('./routes/users');   // ✅ fixed
 
 var app = express();
 
 // view engine setup
-app.set('views', path.join(__dirname, 'app folder','views'));
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(__dirname, 'views'));  // ✅ only keep one views folder
 app.set('view engine', 'jade');
 
 app.use(logger('dev'));
